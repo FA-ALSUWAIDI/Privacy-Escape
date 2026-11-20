@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Choose your privacy challenge: multiple choice, text privacy scanner, or real-world scenarios.">
+  <title>Choose Your Room | Privacy Escape</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="rooms.js" defer></script>
+  <script src="progress.js" defer></script>
+</head>
+<body class="selection-page">
+  <div class="selection-backdrop" aria-hidden="true"></div>
+  <header class="selection-topbar">
+    <a class="selection-brand" href="index.html"><span aria-hidden="true">⬡</span> PRIVACY<span>ESCAPE</span></a>
+    <a class="selection-home" href="index.html">← Back to Home</a>
+  </header>
+  <main class="selection-main">
+    <p class="selection-kicker"><span class="status-dot" aria-hidden="true"></span> AI SECURITY LAB / MISSION SELECT</p>
+    <h1>CHOOSE YOUR <span>ESCAPE ROOM</span></h1>
+    <p class="selection-lead">Three missions. One objective: protect your personal information. Select a room to begin your privacy training.</p>
+    <div class="selection-stats" aria-label="Mission overview">
+      <div><strong>03</strong><span>MISSIONS</span></div>
+      <div><strong>20</strong><span>PLANNED QUIZ QUESTIONS</span></div>
+      <div><strong>100%</strong><span>STARTING QUIZ SCORE</span></div>
+    </div>
+    <section class="mission-overview mission-dashboard" aria-labelledby="missionProgressTitle">
+      <div class="mission-dashboard-heading">
+        <div>
+          <span class="progress-kicker">MISSION OVERVIEW</span>
+          <h2 id="missionProgressTitle">Your Mission Progress</h2>
+        </div>
+      </div>
+      <div class="mission-dashboard-summary">
+        <div>
+          <p class="mission-completed" id="completedRooms" aria-live="polite">0 of 3 Rooms Completed</p>
+          <p class="mission-progress-description" id="progressDescription">Complete all three rooms to unlock your final report.</p>
+        </div>
+        <strong id="progressPercent" class="mission-percent">0%</strong>
+      </div>
+      <div class="mission-progress-track" id="progressTrack" role="progressbar" aria-label="Rooms completed" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="progressFill"></span></div>
+      <div class="mission-progress-rooms" aria-label="Individual room progress">
+        <div class="mission-progress-room" data-progress-room="1"><span class="mission-progress-icon" aria-hidden="true">01</span><div><strong>MCQ Room</strong><span class="mission-progress-state">Not started</span><small class="mission-progress-score" hidden></small></div></div>
+        <div class="mission-progress-room" data-progress-room="2"><span class="mission-progress-icon" aria-hidden="true">02</span><div><strong>Privacy Lab</strong><span class="mission-progress-state">Not started</span><small class="mission-progress-score" hidden></small></div></div>
+        <div class="mission-progress-room" data-progress-room="3"><span class="mission-progress-icon" aria-hidden="true">03</span><div><strong>Challenge Room</strong><span class="mission-progress-state">Not started</span><small class="mission-progress-score" hidden></small></div></div>
+      </div>
+      <div class="mission-dashboard-footer"><button type="button" id="resetProgress" class="progress-reset">Reset Progress</button></div>
+      <div class="mission-report-unlock" id="reportUnlocked" hidden>
+        <div><strong>Mission complete!</strong><span>All three rooms are finished. Your final report is ready.</span></div>
+        <a href="report.html" id="reportLink" class="report-link" hidden>View Final Mission Report</a>
+      </div>
+    </section>
+    <section class="mission-grid" aria-label="Available escape rooms">
+      <article class="mission-card mission-card--cyan">
+        <div class="card-top"><span class="card-number">MISSION 01</span><span data-room-status="01" class="room-status room-status--active">PLAYABLE</span></div>
+        <div class="card-glyph" aria-hidden="true">▦</div>
+        <h2>MCQ <span>ROOM</span></h2>
+        <p>Test your knowledge of privacy, anonymization, and safe AI interactions through multiple-choice questions.</p>
+        <div class="card-meta"><span>◈ MIXED QUESTIONS</span><span>10 QUESTIONS</span></div>
+        <button class="room-launch" id="openMcq" type="button">ENTER ROOM 01 <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="mission-card mission-card--violet">
+        <div class="card-top"><span class="card-number">MISSION 02</span><span data-room-status="02" class="room-status">PLAYABLE</span></div>
+        <div class="card-glyph" aria-hidden="true">⌘</div>
+        <h2>SHORT <span>ANSWER</span></h2>
+        <p>Type a fictional example into a local privacy scanner and discover how to rewrite risky information more safely.</p>
+        <div class="card-meta"><span>◈ INTERACTIVE ANALYSIS</span><span>NO REAL DATA NEEDED</span></div>
+        <button class="room-launch" id="openRoom2" type="button">ENTER ROOM 02 <span aria-hidden="true">→</span></button>
+      </article>
+      <article class="mission-card mission-card--pink">
+        <div class="card-top"><span class="card-number">MISSION 03</span><span data-room-status="03" class="room-status">PLAYABLE</span></div>
+        <div class="card-glyph" aria-hidden="true">◇</div>
+        <h2>CHALLENGE <span>ROOM</span></h2>
+        <p>Face realistic AI privacy dilemmas and choose the safest response to protect your digital identity.</p>
+        <div class="card-meta"><span>◈ SCENARIO BASED</span><span>10 SCENARIOS</span></div>
+        <button class="room-launch" id="openRoom3" type="button">ENTER ROOM 03 <span aria-hidden="true">→</span></button>
+      </article>
+    </section>
+    <p class="selection-note">🛡️ Privacy tip: use fictional examples in this game. Never enter real passwords or confidential information.</p>
+  </main>
+  <div class="selection-modal" id="mcqDialog" role="dialog" aria-modal="true" aria-labelledby="mcqDialogTitle" hidden>
+    <div class="selection-modal-panel" tabindex="-1">
+      <button type="button" class="selection-modal-close" id="closeMcq" aria-label="Close room briefing">&times;</button>
+      <div class="briefing-shield" aria-hidden="true">🛡️</div>
+      <p class="briefing-label">PRIVACY ESCAPE • MISSION 01</p>
+      <h2 id="mcqDialogTitle">WELCOME TO ROOM 1</h2>
+      <span class="briefing-difficulty briefing-topic">PRIVACY &amp; ANONYMIZATION</span>
+      <p class="briefing-description">Welcome to Room 1 of Privacy Escape! Test your knowledge of online privacy and anonymization, and learn how to protect your personal information.</p>
+      <div class="briefing-info">
+        <div class="briefing-info-card"><strong>📝 10 Questions</strong><span>Multiple Choice</span></div>
+        <div class="briefing-info-card"><strong>🛡️ 100%</strong><span>Starting Protection</span></div>
+      </div>
+      <div class="briefing-mission">
+        <h3>💡 YOUR MISSION</h3>
+        <p>Choose the safest privacy decisions. Every wrong answer costs 10% privacy protection, but you'll receive helpful explanations and privacy tips.</p>
+      </div>
+      <button type="button" class="room-launch briefing-start" id="beginMcq">LET'S GO <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+
+  <div class="selection-modal" id="room2Dialog" role="dialog" aria-modal="true" aria-labelledby="room2DialogTitle" hidden>
+    <div class="selection-modal-panel" tabindex="-1">
+      <button type="button" class="selection-modal-close" id="closeRoom2" aria-label="Close Room 2 briefing">&times;</button>
+      <div class="briefing-shield" aria-hidden="true">🛡️</div>
+      <p class="briefing-label">PRIVACY ESCAPE • MISSION 02</p>
+      <h2 id="room2DialogTitle">WELCOME TO ROOM 2</h2>
+      <span class="briefing-difficulty briefing-topic">PRIVACY ASSESSMENT LAB</span>
+      <p class="briefing-description">Explore what a message might reveal before sharing it with an AI tool. Learn to recognize privacy risks and improve your wording.</p>
+      <div class="briefing-info">
+        <div class="briefing-info-card"><strong>🔎 Text Analysis</strong><span>English &amp; Arabic</span></div>
+        <div class="briefing-info-card"><strong>🛡️ 0–100%</strong><span>Privacy Assessment</span></div>
+      </div>
+      <div class="briefing-mission"><h3>💡 YOUR MISSION</h3><p>Enter fictional text, check its Privacy Score, and use the feedback to reduce unnecessary disclosure. You can revise and analyze again.</p></div>
+      <button type="button" class="room-launch briefing-start" id="beginRoom2">LET'S GO <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <div class="selection-modal" id="room3Dialog" role="dialog" aria-modal="true" aria-labelledby="room3DialogTitle" hidden>
+    <div class="selection-modal-panel" tabindex="-1">
+      <button type="button" class="selection-modal-close" id="closeRoom3" aria-label="Close Room 3 briefing">&times;</button>
+      <div class="briefing-shield" aria-hidden="true">🛡️</div>
+      <p class="briefing-label">PRIVACY ESCAPE • MISSION 03</p>
+      <h2 id="room3DialogTitle">WELCOME TO ROOM 3</h2>
+      <span class="briefing-difficulty briefing-topic">THE PRIVACY CHALLENGE</span>
+      <p class="briefing-description">Put your knowledge to work in ten realistic privacy situations, from everyday decisions to more challenging cases.</p>
+      <div class="briefing-info">
+        <div class="briefing-info-card"><strong>📝 10 Scenarios</strong><span>Mixed Difficulty</span></div>
+        <div class="briefing-info-card"><strong>🛡️ 100%</strong><span>Starting Protection</span></div>
+      </div>
+      <div class="briefing-mission"><h3>💡 YOUR MISSION</h3><p>Choose the most privacy-conscious response. Each incorrect answer costs 10% privacy protection, and every decision comes with helpful feedback.</p></div>
+      <button type="button" class="room-launch briefing-start" id="beginRoom3">LET'S GO <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</body>
+</html>

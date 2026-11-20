@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Escape: Outsmart the AI</title>
+    <meta name="description" content="A cybersecurity escape game about privacy, anonymization, and safer AI use.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="homepage">
+        <div class="ambient-glow" aria-hidden="true"></div>
+
+    
+
+        <div class="welcome-content">
+            <p class="eyebrow">AI SECURITY LAB <span class="eyebrow-dot">●</span> MISSION ONLINE</p>
+            <h1>PRIVACY <span>ESCAPE</span></h1>
+
+            <h2>OUTSMART THE AI</h2>
+
+            <p>
+                Enter three interactive privacy rooms, spot hidden data risks,
+                and learn how to protect your identity when using AI.
+            </p>
+
+            <button id="startBtn" class="start-button">
+                START GAME
+            </button>
+
+            <div class="extra-buttons">
+                <button id="howBtn">How to Play</button>
+                <button id="teamBtn">Our Team</button>
+            </div>
+            <p class="home-footnote">THINK BEFORE YOU SHARE <span aria-hidden="true">•</span> YOUR DATA, YOUR DECISION</p>
+        </div>
+
+    </div>
+
+    <script src="game.js" defer></script>
+
+    
+<!-- CYBERSECURITY HOW TO PLAY POPUP -->
+<div id="howToPlayModal" class="mission-overlay" role="dialog" aria-modal="true" aria-label="How to Play">
+
+    <div class="mission-popup">
+
+        <button class="mission-close" aria-label="Close How to Play"
+                onclick="closeHowToPlay()">
+            &times;
+        </button>
+
+        <div class="mission-icon">🛡️</div>
+
+        <h1>MISSION BRIEFING</h1>
+
+        <p class="mission-subtitle">
+            PRIVACY ESCAPE // PLAYER GUIDE
+        </p>
+
+        <p class="mission-intro">
+            Your mission is to escape three privacy
+            challenges while protecting your
+            digital identity.
+        </p>
+
+        <div class="mission-step">
+            <span>🚪</span>
+            <div>
+                <h3>UNLOCK 3 ROOMS</h3>
+                <p>Explore 10 MCQs, a short-answer privacy scanner, and 10 scenario challenges.</p>
+            </div>
+        </div>
+
+        <div class="mission-step">
+            <span>🎯</span>
+            <div>
+                <h3>MAKE YOUR CHOICE</h3>
+                <p>Choose safe answers or practice rewriting risky text.</p>
+            </div>
+        </div>
+
+        <div class="mission-step">
+            <span>🛡️</span>
+            <div>
+                <h3>PROTECT YOUR SCORE</h3>
+                <p>Quiz rooms start at 100%. Each wrong answer costs 10 percentage points.</p>
+            </div>
+        </div>
+
+        <div class="mission-step">
+            <span>💡</span>
+            <div>
+                <h3>LEARN & IMPROVE</h3>
+                <p>Discover why answers are wrong and get privacy tips.</p>
+            </div>
+        </div>
+
+        <div class="mission-step">
+            <span>🏆</span>
+            <div>
+                <h3>COMPLETE YOUR MISSION</h3>
+                <p>Complete the rooms to review your privacy skills and tips.</p>
+            </div>
+        </div>
+
+        <button class="mission-button"
+                onclick="closeHowToPlay()">
+            ✓ MISSION UNDERSTOOD
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- LEVEL 1 WELCOME POPUP -->
+
+<div id="level1Welcome" class="level-welcome-overlay" role="dialog" aria-modal="true" aria-label="Level 1 Welcome">
+
+    <div class="level-welcome-box">
+
+        <button class="level-close" aria-label="Close Level 1 Welcome"
+                onclick="closeLevel1Welcome()">
+            &times;
+        </button>
+
+        <div class="level-shield">🛡️</div>
+
+        <p class="level-label">
+            PRIVACY ESCAPE • MISSION 01
+        </p>
+
+        <h1>WELCOME TO LEVEL 1</h1>
+
+        <span class="level-difficulty">
+            EASY LEVEL
+        </span>
+
+        <p class="level-description">
+            Welcome to the first level of Privacy Escape!
+            Test your basic knowledge of online privacy
+            and learn how to protect your personal information.
+        </p>
+
+        <div class="level-info">
+
+            <div class="level-info-card">
+                <h2>📝 10 Questions</h2>
+                <p>Multiple Choice</p>
+            </div>
+
+            <div class="level-info-card">
+                <h2>🛡️ 100%</h2>
+                <p>Starting Protection</p>
+            </div>
+
+        </div>
+
+        <div class="level-mission">
+            <h3>💡 YOUR MISSION</h3>
+            <p>
+                Choose the safest privacy decisions.
+                Every wrong answer costs 10% privacy
+                protection, but you'll receive helpful
+                explanations and privacy tips.
+            </p>
+        </div>
+
+        <button class="level-start-button"
+                onclick="beginLevel1()">
+            LET'S GO →
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- OUR TEAM POPUP -->
+
+<div id="teamModal" class="team-overlay" role="dialog" aria-modal="true" aria-label="Our Team">
+
+    <div class="team-popup">
+
+        <button class="team-close" aria-label="Close Our Team"
+                onclick="closeTeamModal()">
+            &times;
+        </button>
+
+        <div class="team-icon">👥</div>
+
+        <h1>MEET OUR TEAM</h1>
+
+        <p class="team-subtitle">
+            THE MINDS BEHIND PRIVACY ESCAPE
+        </p>
+
+        <p class="team-intro">
+            Four creators, one mission:
+            making privacy education interactive,
+            engaging, and fun.
+        </p>
+
+        <div class="team-grid">
+
+            <div class="team-card">
+                <div class="team-avatar">👩‍💻</div>
+                <h3>Noura Alaryani - 202208771 </h3>
+                <p>Privacy Escape Developer</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩‍💻</div>
+                <h3>Shaima Alkaabi - 202302307 </h3>
+                <p>Privacy Escape Developer</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩‍💻</div>
+                <h3>Fatima Alsuwaidi - 202111518 </h3>
+                <p>Privacy Escape Developer</p>
+            </div>
+
+            <div class="team-card">
+                <div class="team-avatar">👩‍💻</div>
+                <h3>Aaesha Alshehhi - 202204385 </h3>
+                <p>Privacy Escape Developer</p>
+            </div>
+
+        </div>
+
+        <div class="team-mission">
+            <h3>🛡️ OUR MISSION</h3>
+            <p>
+                Helping players recognize privacy threats,
+                protect personal information, and make
+                safer decisions online.
+            </p>
+        </div>
+
+        <button class="team-done"
+                onclick="closeTeamModal()">
+            BACK TO HOME
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>
