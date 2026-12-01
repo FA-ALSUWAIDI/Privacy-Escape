@@ -8,7 +8,8 @@
 document.getElementById("startBtn")
     .addEventListener("click", function() {
 
-        window.location.href = "rooms.html";
+        document.getElementById("playerName").value = sessionStorage.getItem("playerNickname") || "";
+        document.getElementById("playerDialog").showModal();
 
     });
 
@@ -87,3 +88,10 @@ privacyDialogs.forEach(function(id) {
         if (event.target === overlay) overlay.style.display = "none";
     });
 });
+
+document.getElementById('cancelPlayer').onclick = () => document.getElementById('playerDialog').close();
+document.getElementById('playerForm').onsubmit = e => {
+ e.preventDefault();
+ sessionStorage.setItem('playerNickname', document.getElementById('playerName').value.trim());
+ window.location.href = 'rooms.html';
+};
