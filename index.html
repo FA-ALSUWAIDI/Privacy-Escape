@@ -12,6 +12,12 @@
 
     <div class="homepage">
         <div class="ambient-glow" aria-hidden="true"></div>
+        <nav class="home-admin-nav" aria-label="Administrator access">
+            <a class="home-admin-login" href="admin.html">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg>
+                Login
+            </a>
+        </nav>
 
     
 
@@ -250,5 +256,5 @@
 
 </div>
 
-<dialog id="playerDialog" class="upgrade-dialog"><form id="playerForm" class="upgrade-form"><h2>Mission access</h2><p>Choose a nickname, not your real name or student ID. You can play without submitting results.</p><label for="playerName">Username</label><input id="playerName" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" autocomplete="off" placeholder="PrivacyExplorer"><small>3–24 letters, numbers, underscores or hyphens.</small><div class="upgrade-actions"><button type="submit">Continue to game</button><button type="button" id="cancelPlayer">Cancel</button></div></form></dialog></body>
+<dialog id="playerDialog" class="upgrade-dialog" aria-labelledby="playerDialogTitle"><form id="playerForm" class="upgrade-form"><div class="access-emblem" aria-hidden="true"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M24 5 40 12v12c0 10-8 16-16 20C16 40 8 34 8 24V12Z"/><path d="m16 24 6 6 11-12"/></svg></div><p class="access-kicker">PRIVACY ESCAPE · PLAYER ACCESS</p><h2 id="playerDialogTitle">Mission Access</h2><p class="access-intro">Choose your nickname to begin your privacy mission.</p><label for="playerName">Username</label><input id="playerName" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_-]{3,24}" autocomplete="off" placeholder="PrivacyExplorer"><small>3–24 letters, numbers, underscores or hyphens.</small><div class="access-notice"><strong>Protect your identity</strong><p>Use a nickname instead of your real name or student ID. Submitting your results is optional.</p></div><div class="upgrade-actions"><button type="submit">Continue to Game →</button><button type="button" id="cancelPlayer">Cancel</button></div></form></dialog></body>
 </html>
