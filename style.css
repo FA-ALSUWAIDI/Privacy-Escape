@@ -1242,3 +1242,26 @@ html[dir="rtl"] .scanner-page textarea{text-align:right;direction:auto}
     .home-admin-login { font-size: 14px; padding: 10px 14px; }
     .homepage .welcome-content { padding-top: 100px; }
 }
+
+/* ===== DEMOGRAPHIC ENTRY AND MISSION ANALYTICS ===== */
+#playerDialog {width:min(620px,calc(100vw - 28px));padding:clamp(20px,3vw,32px);}
+#playerDialog .upgrade-form {gap:10px;}
+#playerDialog .access-emblem {width:54px;height:54px;}
+#playerDialog select {min-height:48px;font-size:17px;}
+#playerDialog .access-optional {font-size:14px;line-height:1.6;}
+.analytics-demographics {margin:24px 0 32px;}
+.analytics-demographics h2 {font-size:26px;margin:22px 0 12px;}
+.analytics-demographics>p {color:#bacce0;line-height:1.6;}
+.analytics-charts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0;}
+.analytics-chart {background:#172940;border:1px solid #30465e;border-radius:16px;padding:20px;min-width:0;}
+.analytics-chart h3 {font-size:20px;color:#eaf2ff;margin-bottom:16px;}
+.analytics-chart p {font-size:15px;line-height:1.5;color:#bacce0;overflow-wrap:anywhere;}
+.analytics-chart progress {width:100%;height:12px;accent-color:#67ddeb;margin:5px 0 12px;}
+.analytics-page .upgrade-table {min-width:1350px;table-layout:auto;}
+.analytics-page .upgrade-table th:nth-child(n) {width:auto;}
+.analytics-page .upgrade-table td:nth-child(n) {min-width:0;max-width:none;color:inherit;font-weight:normal;}
+.analytics-page .upgrade-table td:nth-child(8) {color:#67ddeb;font-weight:700;}
+.analytics-page .upgrade-table td:nth-child(9) {color:#f6cc70;}
+.analytics-page .upgrade-table td:nth-child(10) {min-width:220px;max-width:380px;}
+.analytics-page .upgrade-table td:nth-child(11) {min-width:140px;}
+@media(max-width:850px){.analytics-charts{grid-template-columns:1fr;}}

@@ -7,7 +7,11 @@ service cloud.firestore {
   match /submissions/{uid} {
    allow create: if request.auth != null && request.auth.uid == uid && request.auth.token.firebase.sign_in_provider == 'anonymous'
     && request.resource.data.keys().hasAll(['username','room1Score','room2Score','room3Score','rating','feedback','createdAt'])
-    && request.resource.data.keys().hasOnly(['username','room1Score','room2Score','room3Score','rating','feedback','createdAt'])
+    && request.resource.data.keys().hasOnly(['username','room1Score','room2Score','room3Score','rating','feedback','createdAt','ageGroup','education','field'])
+    && request.resource.data.keys().hasAll(['ageGroup','education','field'])
+    && request.resource.data.ageGroup in ["Under 18", "18–24", "25–34", "35–44", "45–54", "55+"]
+    && request.resource.data.education in ["Primary school", "Middle school", "High school", "Diploma", "Bachelor's degree", "Master's degree", "Doctoral degree", "Other", "Not applicable"]
+    && request.resource.data.field in ["Information Technology", "Cybersecurity", "Computer Science", "Engineering", "Business and Management", "Health and Medical Sciences", "Education", "Law", "Arts and Humanities", "Natural Sciences", "Social Sciences", "General Education", "Other", "Not applicable"]
     && request.resource.data.username is string && request.resource.data.username.matches('^[A-Za-z0-9_-]{3,24}$')
     && score(request.resource.data.room1Score) && score(request.resource.data.room2Score) && score(request.resource.data.room3Score)
     && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5

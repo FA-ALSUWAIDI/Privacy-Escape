@@ -4,6 +4,7 @@ const status = document.getElementById('submissionStatus');
 const button = document.getElementById('sendSubmission');
 const nickname = document.getElementById('submitNickname');
 nickname.value = sessionStorage.getItem('playerNickname') || '';
+for (const [id,key] of [['submitAge','playerAge'],['submitEducation','playerEducation'],['submitField','playerField']]) document.getElementById(id).value=sessionStorage.getItem(key)||'';
 form.addEventListener('submit', async e => {
   e.preventDefault();
   if (!form.reportValidity()) return;
@@ -17,7 +18,7 @@ form.addEventListener('submit', async e => {
     if (authentication.currentUser && !authentication.currentUser.isAnonymous) throw new Error('Sign out of the administrator portal before submitting as a player.');
     const user=authentication.currentUser || (await auth.signInAnonymously(authentication)).user;
     await db.setDoc(db.doc(store,'submissions',user.uid),{
-      username:nickname.value.trim(),room1Score,room2Score,room3Score,
+      username:nickname.value.trim(),ageGroup:document.getElementById('submitAge').value,education:document.getElementById('submitEducation').value,field:document.getElementById('submitField').value,room1Score,room2Score,room3Score,
       rating:Number(document.getElementById('rating').value),feedback:document.getElementById('feedback').value.trim(),createdAt:db.serverTimestamp()
     });
     status.textContent='Thank you. Your results and review were submitted.';

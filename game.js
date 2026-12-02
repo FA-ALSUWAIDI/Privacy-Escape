@@ -9,6 +9,7 @@ document.getElementById("startBtn")
     .addEventListener("click", function() {
 
         document.getElementById("playerName").value = sessionStorage.getItem("playerNickname") || "";
+        for (const id of ["playerAge", "playerEducation", "playerField"]) document.getElementById(id).value = sessionStorage.getItem(id) || "";
         document.getElementById("playerDialog").showModal();
 
     });
@@ -93,5 +94,6 @@ document.getElementById('cancelPlayer').onclick = () => document.getElementById(
 document.getElementById('playerForm').onsubmit = e => {
  e.preventDefault();
  sessionStorage.setItem('playerNickname', document.getElementById('playerName').value.trim());
+ for (const id of ['playerAge','playerEducation','playerField']) sessionStorage.setItem(id, document.getElementById(id).value);
  window.location.href = 'rooms.html';
 };
