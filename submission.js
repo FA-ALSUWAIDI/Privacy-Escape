@@ -24,6 +24,7 @@ form.addEventListener('submit', async e => {
     status.textContent='Thank you. Your results and review were submitted.';
     sessionStorage.setItem('playerNickname',nickname.value.trim());
   } catch(err) {
+    console.error("Submission error:", err.code, err.message);
     status.textContent=err.code==='permission-denied'?'Submission not permitted. You may already have submitted in this browser session. Contact the project team if needed.':(err.message==='Firebase is not configured yet.'?err.message:'Unable to submit. Check your connection or contact the project team.');
     button.disabled=false;
   }
